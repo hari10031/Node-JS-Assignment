@@ -1,0 +1,255 @@
+{
+  "info": {
+    "_postman_id": "3d51ec78-eda1-4bd7-a9ef-0b05156a00ac",
+    "name": "Assessment",
+    "description": "## Assessment API (Local)\n\nThis collection contains a small set of endpoints for managing and querying schools.\n\n### Base URL\nThe API is currently hosted locally:\n\n- `http://localhost:3000`\n\nTo make the collection portable, it’s recommended to use an environment variable:\n\n- `{{baseUrl}}` (example value: `http://localhost:3000`)\n\nThen use URLs like `{{baseUrl}}/addSchool` and `{{baseUrl}}/listSchools`.\n\n### Endpoints included\n- **Health check**: `GET /` (verify server is running)\n- **Schools**:\n  - `POST /addSchool` (create a school)\n  - `GET /listSchools?latitude&longitude` (list schools near a location)\n- **Negative test**: `GET` unknown route (expect 404)\n\n### Expected response codes (at a glance)\n- `200 OK` — successful GETs\n- `201 Created` — school created (some implementations may return `200 OK`)\n- `400 Bad Request` — validation errors (missing/invalid params or body)\n- `404 Not Found` — unknown route\n\n---\n\n### Quick examples\n\n**Add a school**\n```http\nPOST {{baseUrl}}/addSchool\nContent-Type: application/json\n\n{\n  \"name\": \"Allen Junior College\",\n  \"address\": \"Hitec city, Hyderabad\",\n  \"latitude\": 70.413,\n  \"longitude\": 70.314\n}\n```\n\n**List schools near a coordinate**\n```http\nGET {{baseUrl}}/listSchools?latitude=70.413&longitude=70.314\n```\n",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "53200084",
+    "_collection_link": "https://go.postman.co/collection/53200084-3d51ec78-eda1-4bd7-a9ef-0b05156a00ac?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "List Schools",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/listSchools?latitude=70.413&longitude=70.314",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "listSchools"
+          ],
+          "query": [
+            {
+              "key": "latitude",
+              "value": "70.413"
+            },
+            {
+              "key": "longitude",
+              "value": "70.314"
+            }
+          ]
+        },
+        "description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
+      },
+      "response": []
+    },
+    {
+      "name": "Add School",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Successful POST request\", function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+              "});",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"name\": \"Allen Junior College\",\n    \"address\": \"Hitec city, Hyderabad\",\n    \"latitude\": 69.413,\n    \"longitude\": 67.314\n\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/addSchool",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "addSchool"
+          ]
+        },
+        "description": "This is a POST request, submitting data to an API via the request body. This request submits JSON data, and the data is reflected in the response.\n\nA successful POST request typically returns a `200 OK` or `201 Created` response code."
+      },
+      "response": []
+    },
+    {
+      "name": "Server Check",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Route Not Found",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/asdfasdf",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "asdfasdf"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Post Add School - School Validation",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\": \"\",\r\n    \"address\": \"Hitec city, Hyderabad\",\r\n\r\n    \"longitude\": 67.314\r\n\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/addSchool",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "addSchool"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Post Add School - Address Validation",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\": \"Allen Junior College\",\r\n    \"address\": \"\",\r\n    \"latitude\": 69.413,\r\n    \"longitude\": 67.314\r\n\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/addSchool",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "addSchool"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Post Add School - Latitude Validation",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\": \"Allen Junior College\",\r\n    \"address\": \"Hitec city, Hyderabad\",\r\n    \"longitude\": 67.314\r\n\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/addSchool",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "addSchool"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Post Add School - Longitutde Validation",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\": \"Allen Junior College\",\r\n    \"address\": \"Hitec city, Hyderabad\",\r\n    \"longitude\": 67.314\r\n\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/addSchool",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "addSchool"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
